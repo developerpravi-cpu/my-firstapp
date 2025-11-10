@@ -7,28 +7,30 @@ export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
 
-  const handleChange = (e) => {
+  // ✅ Type added here
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-  e.preventDefault();
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
 
-  // Send data to our API
-  const response = await fetch("/api/contact", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(form),
-  });
+    // Send data to our API
+    const response = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(form),
+    });
 
-  if (response.ok) {
-    console.log("✅ Form submitted!");
-    setSubmitted(true);
-  } else {
-    console.log("❌ Something went wrong!");
-  }
-};
-
+    if (response.ok) {
+      console.log("✅ Form submitted!");
+      setSubmitted(true);
+    } else {
+      console.log("❌ Something went wrong!");
+    }
+  };
 
   return (
     <section className="min-h-screen flex items-center justify-center px-4 py-16 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500">
